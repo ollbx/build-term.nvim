@@ -28,6 +28,15 @@ function M.setup(config)
 
 		M._terminal = Terminal.new(config.terminal)
 		M._builder = Builder.new(M._terminal, config.build)
+
+		-- Close the terminal window and buffer prior to exit.
+		-- This will allow 'wqa' and 'xa' to succeed.
+		vim.api.nvim_create_autocmd("ExitPre", {
+			pattern = "*",
+			callback = function()
+				M._terminal:delete()
+			end
+		})
 	end)
 
 	if not ok then

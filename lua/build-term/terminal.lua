@@ -146,17 +146,19 @@ function Terminal:close()
 	end
 end
 
----Resets the terminal. This will restart the shell process.
-function Terminal:reset()
-	local open = self:is_open()
-	local focus = self:is_focused()
-
+---Deletes the terminal window and buffer.
+function Terminal:delete()
 	self:close()
 
 	if vim.api.nvim_buf_is_valid(self._buffer) then
 		vim.api.nvim_buf_delete(self._buffer, { force = true })
 		self._buffer = -1
 	end
+end
+
+---Resets the terminal. This will restart the shell process.
+function Terminal:reset()
+	self:delete()
 
 	-- Cancel any current selection.
 	local ok, MatchList = pcall(require, "match-list")
@@ -164,6 +166,9 @@ function Terminal:reset()
 	if ok then
 		MatchList.cancel()
 	end
+
+	local open = self:is_open()
+	local focus = self:is_focused()
 
 	if open then
 		self:show({ focus = focus })
