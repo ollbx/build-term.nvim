@@ -113,6 +113,12 @@ function Terminal:show(config)
 				vim.cmd.terminal(shell)
 			end)
 
+			-- Register a write command, so that ':wqa' or ':xa' don't trip up.
+			vim.api.nvim_create_autocmd("BufWriteCmd", {
+				buffer = self._buffer,
+				callback = function() end,
+			})
+
 			config.init_buffer(self._buffer)
 		end
 	end
