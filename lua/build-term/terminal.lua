@@ -110,7 +110,8 @@ function Terminal:show(config)
 			end
 
 			vim.api.nvim_win_call(self._window, function()
-				vim.cmd.terminal(shell)
+				-- vim.cmd.terminal(shell)
+				vim.fn.jobstart(shell, { term = true, cwd = vim.fn.getcwd() })
 			end)
 
 			-- Register a write command, so that ':wqa' or ':xa' don't trip up.
