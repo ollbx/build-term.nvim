@@ -109,6 +109,10 @@ function Terminal:show(config)
 				shell = config.shell()
 			end
 
+			if not shell then
+				shell = vim.o.shell
+			end
+
 			vim.api.nvim_win_call(self._window, function()
 				-- vim.cmd.terminal(shell)
 				vim.fn.jobstart(shell, { term = true, cwd = vim.fn.getcwd() })
